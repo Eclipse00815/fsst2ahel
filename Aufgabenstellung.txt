@@ -1,0 +1,45 @@
+Hallo! Schön, dass wir ins Geschäft kommen. Ich suche jemanden, der mir bei einem kleinen alltäglichen Problem helfen kann, da ich selbst absolut keine Ahnung von Computern oder Programmieren habe. Ich brauche einfach ein kleines, praktisches Helferlein für den PC.
+
+Hier sind meine genauen Vorstellungen für den Auftrag:
+
+1. Ausgangssituation
+Ich bin leidenschaftlicher Hobby-Gärtner und baue in meinem kleinen Garten verschiedenes Gemüse an. Vor allem im Sommer ist es extrem wichtig, dass meine Pflanzen genau die richtige Menge Wasser bekommen, je nachdem, wie heiß der Tag ist. Oft verliere ich bei der Hitze den Überblick, wie viel Wasser ich in den letzten Tagen bereits gegeben habe oder wie viel noch fehlt.
+
+2. Dein Anliegen
+Ich benötige ein einfaches Programm, mit dem ich für meine Tomatenpflanzen den wöchentlichen Wasserbedarf berechnen und kontrollieren kann. Es soll mir helfen, den Überblick zu behalten, ohne dass ich lange rechnen muss.
+
+3. Gewünschte Funktionen
+Das Programm soll mich fragen, wie viele Tomatenpflanzen ich im Garten habe.
+
+Danach soll es wissen, wie viele Liter Wasser eine einzelne Pflanze an einem heißen Sommertag benötigt (das variiert je nach Wetterlage).
+
+Außerdem soll man eingeben können, für wie viele Tage (z. B. für die nächsten 3 oder 5 Tage) die Berechnung gelten soll.
+
+Das Programm soll am Ende ausrechnen, wie viel Wasser insgesamt für diesen Zeitraum benötigt wird.
+
+Wenn die Gesamtwassermenge einen bestimmten Wert überschreitet (zum Beispiel mehr als 50 Liter für den angegebenen Zeitraum), soll das Programm eine kleine Warnung ausgeben, dass das ziemlich viel Schlepperei wird.
+
+4. Bedienung
+Wenn ich das Programm starte, möchte ich nacheinander die drei Werte (Anzahl der Pflanzen, Wasserbedarf pro Pflanze am Tag und Anzahl der Tage) direkt über die Tastatur eingeben können.
+
+Nach der Eingabe soll das Programm sofort das Gesamtergebnis lesbar auf dem Bildschirm anzeigen.
+
+5. Beispiel
+Eingabe durch mich:
+
+Anzahl der Pflanzen: 5
+
+Wasserbedarf pro Pflanze pro Tag: 2 Liter
+
+Anzahl der Tage: 4
+
+Erwartetes Ergebnis:
+
+Das Programm rechnet aus: 5 Pflanzen * 2 Liter * 4 Tage = 40 Liter Gesamtwasserbedarf.
+
+Es gibt mir den Text aus: „Für deine 5 Pflanzen benötigst du in den nächsten 4 Tagen insgesamt 40 Liter Wasser.“ Da das unter 50 Litern liegt, gibt es keine Warnung.
+
+6. Besondere Wünsche
+Es muss wirklich nicht kompliziert sein. Wichtig ist nur, dass die Rechnungen stimmen und die Bedienung ganz unkompliziert über die Befehlszeile funktioniert.
+
+Klingt das für dich machbar? Ich bin schon sehr gespannt auf deine Umsetzung!
