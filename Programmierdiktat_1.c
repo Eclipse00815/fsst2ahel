@@ -12,20 +12,35 @@ void dump(char *word) {                             // Variable "word" wird in d
     for (int i = 0; word[i] != '\0'; i++)         
         printf("%c ", word[i]);                     // Leerzeichen nach %c --> Programm gibt nach jedem Buchstaben ein Leerzeichen aus
 
-    /*
-    for (int i = 0; i < strlen(word); i++)          // Wort hat 100 Buchstaben: 100 Durchläufe pro Buchstabe --> 10.000 Durchläufe
-        printf("%c", word[i]);
-    */
    printf("\n");
 }                                                   //... und danach wieder gelöscht
 
 int check(char *word1, char *word2, char c) {
+    if (strlen(word1) == 0 || strlen(word1) != strlen(word2))
+        return -1;
     for(int i = 0; word1[i] != '\0'; i++) {
         if (word1[i] == c) {
             word2[i] = c;
         }
     }
     return 0;
+}
+
+int is_upper(char c) {
+    return c >= 'A' && c <= 'Z';
+}
+
+int is_lower(char c) {
+    return c >= 'a' && c <= 'z';
+}
+
+char normalize(char c) {
+    if (!is_upper(c) && !is_lower(c))               // (!is_upper(c) && !is_lower(c)) --> De Morgan
+        return -1;
+    if(is_upper(c))
+        return c + ('a' - 'A');
+    else
+        return c;
 }
 
 char* init (int sz, char c) {
@@ -60,3 +75,8 @@ int main()
     for(int i = 0; word[i] != '\0'; i++)            // Auch möglich: for(int i = 0; i < n; i++)
         word2[i] = '_';
 */
+
+/* ====== DUMP FUNKTION ======
+    for (int i = 0; i < strlen(word); i++)          // Wort hat 100 Buchstaben: 100 Durchläufe pro Buchstabe --> 10.000 Durchläufe
+        printf("%c", word[i]);
+    */
