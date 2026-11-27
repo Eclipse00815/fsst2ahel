@@ -19,22 +19,35 @@ void dump(char *word) {                             // Variable "word" wird in d
    printf("\n");
 }                                                   //... und danach wieder gelöscht
 
+int check(char *word1, char *word2, char c) {
+    for(int i = 0; word1[i] != '\0'; i++) {
+        if (word1[i] == c) {
+            word2[i] = c;
+        }
+    }
+    return 0;
+}
+
 char* init (int sz, char c) {
-    char *word = malloc(sz + 1);                    // m... memory, alloc... allocation. malloc = memory allocation
+    char *word = malloc(sizeof(char)*sz + 1);       // m... memory, alloc... allocation. malloc = memory allocation.
     for(int i = 0; i < sz; i++)
         word[i] = c;
-    word[sz + 1] = '\0';
+    word[sz] = '\0';
     return word;
 }
 
 int main()
 {
-    char *word = "WORT";
-    const int n = strlen(word);
-    char *word2 = init(strlen(word), '?');
+    char *word1 = "WORT";
+    char *word2 = init(strlen(word1), '?');
 
     dump(word2);
-    free(word2);
+    check(word1, word2, 'O');
+    dump(word2);
+    check(word1, word2, 'X');
+    dump(word2);
+
+    free(word2);                                    // gibt den mit malloc besetzten Speicher wieder frei
 
     return 0;
 }
