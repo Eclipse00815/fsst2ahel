@@ -13,6 +13,13 @@ int strlen(char *wort) {
     return sz;
 }
 
+int check(struct HangmanWord *hw) {
+    for (int i = 0; i < strlen(hw->secret); i++)
+        if (hw->secret[i] != hw->guessed[i])
+            return 0;
+    return 1;
+}
+
 void dump(char *wort) {
     for (int i = 0; wort[i] != '\0'; i++) {
         printf("%c ", wort[i]);
@@ -37,24 +44,33 @@ char normalize(char c) {
         return c;
 }
 
-int check(struct HangmanWord *hw, char c) {
+int reveal(struct HangmanWord *hw, char c) {
     if (strlen(hw->secret) == 0 || strlen(hw->secret) != strlen(hw->guessed))
         return -1;
+    int hits = 0;
     for (int i = 0; hw->secret[i] != '\0'; i++) {
-        if (hw->secret[i] == c) {
+        if (hw->secret[i] == c) {                   // -> immer bei Pointer. Auch möglich: if ((*hw).secret[i]...)
             hw->guessed[i] = c;
+            hits++;
         }
     }
-    return 0;
+    return hits;
 }
 
 char* init(int sz, char c) {
-    char *wort = malloc(sizeof(char)*sz + 1);
+    char *wort = malloc(sizeof(char)*sz + 1);       // memory_alloc -> Von uns reservierter Speicher
     for (int i = 0; i < sz; i++) {
         wort[i] = c;
     }
     wort[sz] = '\0';
     return wort;
+}
+
+char ask() {
+    char c;
+    printf("Enter a letter: ");
+    scanf(" %c", &c);
+    return c;
 }
 
 int main() {
@@ -63,14 +79,13 @@ int main() {
         .guessed = init(strlen(hw.secret), '?')
     };
 
-    dump(hw.guessed);
-    check(&hw, 'E');
-    dump(hw.guessed);
-    /*
-    check(&hw, 'X');
-    dump(hw.guessed);
-    */
-
+    const int trials = 10;
+    for (int i = 0; i < trials || !check(&hw);) {
+        dump(hw.guessed);
+        i += reveal(&hw, ask()) == 0;
+        }
+    
     free(hw.guessed);
+    
     return 0;
 }
