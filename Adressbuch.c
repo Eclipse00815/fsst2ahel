@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 // FERTIG
 typedef struct {
@@ -6,6 +8,15 @@ typedef struct {
     char *last_name[50];
     char *email[50];
 } Contact;
+
+Contact* find(Contact** contacts, char*email) {
+    for (int i = 0; contacts[i]; i++) {
+        if (strcmp(contacts[i]->email, email) == 0) {
+            return contacts[i];
+        }
+    }
+    return NULL;
+}
 
 // FERTIG
 typedef enum {
@@ -15,22 +26,51 @@ typedef enum {
     UPDATE,
     DELETE,
     QUIT,
-} Operation;
+} Operations;
 
-/*
-Contact* create(char *first_name, char *last_name, char *email) {
-  Contact *contact = malloc(sizeof(Contact));  
+void print(Contact *c) {
+    printf("%c %c %c \n");
 }
 
+void menu() {
+    printf("======== USER MENU ========\n\n");
+    printf("[1] Kontakt hinzufuegen\n");
+    printf("[2] Alle Kontakte anzeigen\n");
+    printf("[3] Kontakt suchen\n");
+    printf("[4] Kontakt aktualisieren\n");
+    printf("[5] Kontakt loeschen\n");
+    printf("[6] Beenden\n\n");
+    printf("Was moechtest du tun? \n");
+}
+
+Operations cli() {
+    menu();
+    char answer;
+    for (scanf(" %c", &answer);; scanf(" %c", &answer)) {
+        if (answer < '1' || answer > '6') {
+            printf("Invalid.\n\n");
+            menu();
+            continue;
+        }
+        return (Operations)(answer - '1');
+    }
+}
+
+
+Contact* add(char* email, char* first_name, char* last_name) {
+    Contact *c = malloc(sizeof(Contact));
+    strcpy(c->email, email);
+    strcpy(c->first_name, first_name);
+    strcpy(c->last_name, last_name);
+    return 0;
+}
+
+/*
 list() {
 
 }
 
-find() {
-
-}
-
-modify() {
+update() {
 
 }
 
@@ -39,33 +79,10 @@ delete() {
 }
 */
 
-Operation menu() {
-    int correct;
-    int answer;
-    do {
-        printf("======== USER MENU ========\n");
-        printf("[1] Kontakt hinzufügen\n");
-        printf("[2] Kontakt auswählen\n");
-        printf("[3] Kontakt suchen\n");
-        printf("[4] Kontakt aktualisieren\n");
-        printf("[5] Kontakt löschen\n\n");
-        printf("Was möchtest du tun? \n");
-        scanf("%d", answer);
-
-        if(answer >= 1 && correct <= 5) {
-            correct = 1;
-        }
-        else if (answer < 1 || answer > 5) {
-            !correct;
-            printf("Diese Funktion existiert nicht.");
-            break;
-        }
-    } while (!correct);
-    return answer;
-}
-
-int main(int argc, char argv[]) 
-{
-    int run;
-    run = menu();
+int main() {
+    Contact **contacts = calloc(100, sizeof(Contact*));
+    char email[50], first_name[50], last_name[50];
+    Operations op;
+    Contact *c;
+    int i;
 }
