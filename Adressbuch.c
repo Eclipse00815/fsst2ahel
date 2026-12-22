@@ -56,7 +56,6 @@ Operations cli() {
     }
 }
 
-
 Contact* add(char* email, char* first_name, char* last_name) {
     Contact *c = malloc(sizeof(Contact));
     strcpy(c->email, email);
